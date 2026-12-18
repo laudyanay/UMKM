@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Aneka Mochi &amp; Donut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #fff8f4;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(253, 213, 221, 0.55) 0%, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(254, 235, 200, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 80% 85%, rgba(226, 244, 232, 0.45) 0%, transparent 35%);
+      background-attachment: fixed;
+      color: #241917;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d94862 0%, #ea6b7d 52%, #f49b76 100%);
+      color: #ffffff;
+      padding: 28px 22px;
+      border-radius: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 38px rgba(217, 72, 98, 0.22);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 220px;
+      height: 220px;
+      top: -85px;
+      right: -55px;
+    }
+
+    .hero::after {
+      width: 130px;
+      height: 130px;
+      bottom: -55px;
+      right: 120px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      position: relative;
+      max-width: 600px;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* Panel Pencarian & Filter */
+    .controls-panel {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid #f4e2dc;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(124, 74, 45, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 19px;
+      height: 19px;
+      color: #a67c74;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 42px 11px 42px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: #241917;
+      background-color: #fffbfa;
+      border: 1.5px solid #f0dcd5;
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #9e847e;
+    }
+
+    .search-input:focus {
+      background-color: #ffffff;
+      border-color: #d94862;
+      box-shadow: 0 0 0 4px rgba(217, 72, 98, 0.12);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 999px;
+      background-color: #f6e7e3;
+      color: #6b4f49;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn:hover {
+      background-color: #ebd3cc;
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8c6d66;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .chip-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #5f4944;
+      background-color: #fffaf8;
+      border: 1.5px solid #f0dcd5;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: #e69aa7;
+      background-color: #fff2f4;
+    }
+
+    .chip-btn.active {
+      background-color: #d94862;
+      border-color: #d94862;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(217, 72, 98, 0.25);
+    }
+
+    .chip-btn.price-chip.active {
+      background-color: #fde8ec;
+      border-color: #d94862;
+      color: #9d174d;
+      box-shadow: none;
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: #6b534d;
+      font-weight: 600;
+    }
+
+    .results-reset-link {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #d94862;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* 1 kolom di HP, 2 di tablet, 3 di desktop */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 34px 32px;
+      }
+
+      .controls-panel {
+        padding: 18px 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .filter-block {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+      }
+    }
+
+    /* Kartu Produk */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #f3e2dc;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(124, 74, 45, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(124, 74, 45, 0.12);
+    }
+
+    .card.out-of-stock {
+      opacity: 0.74;
+    }
+
+    .card.out-of-stock:hover {
+      transform: none;
+      box-shadow: 0 8px 22px rgba(124, 74, 45, 0.06);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #fde8ec;
+      overflow: hidden;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-image {
+      transform: scale(1.04);
+    }
+
+    .card.out-of-stock:hover .card-image {
+      transform: none;
+    }
+
+    .image-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: #6b534d;
+      background-color: #fde8ec;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .stock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+
+    .stock-badge.ready {
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #15733e;
+    }
+
+    .stock-badge.ready .stock-dot {
+      background-color: #1b8a4b;
+    }
+
+    .stock-badge.empty {
+      background-color: rgba(243, 244, 246, 0.94);
+      color: #4b5563;
+    }
+
+    .stock-badge.empty .stock-dot {
+      background-color: #6b7280;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-category {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #9d174d;
+      background-color: #fde8ec;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-flavor {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #845943;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #241917;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #d94862;
+      letter-spacing: -0.01em;
+    }
+
+    .stock-note {
+      font-size: 0.84rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .wa-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .wa-btn.available {
+      background-color: #1b8a4b;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(27, 138, 75, 0.22);
+    }
+
+    .wa-btn.available:hover {
+      background-color: #15733e;
+      transform: translateY(-1px);
+    }
+
+    .wa-btn.available:active {
+      transform: scale(0.99);
+    }
+
+    .wa-btn.disabled {
+      background-color: #e5e7eb;
+      color: #4b5563;
+      cursor: not-allowed;
+    }
+
+    .wa-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .state-box {
+      background-color: #ffffff;
+      border: 1px solid #f3e2dc;
+      border-radius: 22px;
+      padding: 44px 20px;
+      text-align: center;
+      color: #6b534d;
+      box-shadow: 0 8px 24px rgba(124, 74, 45, 0.05);
+    }
+
+    .state-emoji {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .state-box p {
+      max-width: 440px;
+      margin: 0 auto 18px;
+      font-size: 0.97rem;
+    }
+
+    .reset-btn {
+      min-height: 46px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #d94862;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(217, 72, 98, 0.22);
+    }
+
+    .reset-btn:hover {
+      background-color: #be123c;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React 18.3.1 UMD & Babel Standalone 7 dari unpkg -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Ganti dengan nomor WhatsApp usaha Anda (gunakan awalan 62 tanpa tanda + atau angka 0)
+    const NOMOR_WHATSAPP = "62812xxxx";
+
+    // Ilustrasi vektor estetik untuk tiap varian mochi & donut (bisa diganti link/file foto asli Anda)
+    function buatIlustrasiEstetik({ jenis, warnaBg, warnaAksen, warnaUtama, warnaIsi, label }) {
+      const bentuk =
+        jenis === "mochi"
+          ? `
+            <ellipse cx="300" cy="272" rx="108" ry="22" fill="rgba(124,74,45,0.12)"/>
+            <path d="M198 242 C198 164, 240 132, 300 132 C360 132, 402 164, 402 242 C402 268, 370 278, 300 278 C230 278, 198 268, 198 242 Z" fill="${warnaUtama}"/>
+            <path d="M236 168 C258 148, 290 144, 316 150" stroke="rgba(255,255,255,0.72)" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="300" cy="212" r="34" fill="${warnaIsi}" opacity="0.92"/>
+            <circle cx="288" cy="202" r="8" fill="rgba(255,255,255,0.55)"/>
+          `
+          : jenis === "box"
+          ? `
+            <ellipse cx="300" cy="278" rx="118" ry="20" fill="rgba(124,74,45,0.12)"/>
+            <rect x="200" y="158" width="200" height="114" rx="22" fill="${warnaUtama}"/>
+            <rect x="190" y="140" width="220" height="36" rx="14" fill="${warnaIsi}"/>
+            <rect x="284" y="140" width="32" height="132" fill="${warnaAksen}" opacity="0.9"/>
+            <circle cx="286" cy="128" r="14" fill="none" stroke="${warnaAksen}" stroke-width="8"/>
+            <circle cx="314" cy="128" r="14" fill="none" stroke="${warnaAksen}" stroke-width="8"/>
+          `
+          : `
+            <ellipse cx="300" cy="276" rx="108" ry="20" fill="rgba(124,74,45,0.12)"/>
+            <circle cx="300" cy="202" r="86" fill="${warnaUtama}"/>
+            <path d="M217 190 C222 142, 260 116, 300 116 C346 116, 382 146, 384 192 C374 212, 355 200, 344 210 C332 220, 318 202, 300 212 C282 222, 268 202, 254 212 C240 222, 224 210, 217 190 Z" fill="${warnaIsi}"/>
+            <circle cx="300" cy="202" r="28" fill="${warnaBg}"/>
+            <rect x="256" y="148" width="16" height="6" rx="3" transform="rotate(-24 256 148)" fill="${warnaAksen}"/>
+            <rect x="322" y="144" width="16" height="6" rx="3" transform="rotate(28 322 144)" fill="${warnaAksen}"/>
+            <rect x="292" y="132" width="16" height="6" rx="3" transform="rotate(8 292 132)" fill="#FFFFFF"/>
+            <rect x="342" y="176" width="14" height="6" rx="3" transform="rotate(-18 342 176)" fill="#FFFFFF"/>
+          `;
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${warnaBg}"/>
+              <stop offset="100%" stop-color="#FFFFFF"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#bg)"/>
+          <circle cx="105" cy="90" r="56" fill="${warnaAksen}" opacity="0.12"/>
+          <circle cx="515" cy="365" r="76" fill="${warnaAksen}" opacity="0.12"/>
+          <path d="M0 325 Q160 285 320 325 T600 315 L600 450 L0 450 Z" fill="${warnaAksen}" opacity="0.09"/>
+          ${bentuk}
+          <text x="300" y="362" font-family="sans-serif" font-size="24" font-weight="700" fill="#241917" text-anchor="middle">${label}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Data menu aneka mochi & donut (edit nama rasa, kategori, harga, stok, atau foto di sini)
+    const MENU_PRODUK = [
+      {
+        id: 1,
+        title: "Mochi Daifuku Strawberry Fresh Cream",
+        category: "Mochi Buah",
+        price: 15000,
+        stock: 12,
+        flavorNote: "Stroberi Utuh & Krim",
+        thumbnail: "foto/stb.jpg",
+      },
+      {
+        id: 2,
+        title: "Mochi Matcha Uji Cream Cheese",
+        category: "Mochi Krim",
+        price: 12000,
+        stock: 15,
+        flavorNote: "Matcha Pekat Lembut",
+        thumbnail: "foto/matcha.jpg",
+      },
+      {
+        id: 3,
+        title: "Mochi Cokelat Choco Lava",
+        category: "Mochi Krim",
+        price: 10000,
+        stock: 18,
+        flavorNote: "Cokelat Lumer",
+        thumbnail:"foto/coklat.jpg",
+      },
+      {
+        id: 4,
+        title: "Mochi Mango Cream Cheese",
+        category: "Mochi Buah",
+        price: 14000,
+        stock: 0,
+        flavorNote: "Mangga Manis Segar",
+        thumbnail: "foto/mangga.jpg",
+      },
+      {
+        id: 5,
+        title: "Mochi Tiramisu Oreo Crumble",
+        category: "Mochi Krim",
+        price: 13000,
+        stock: 10,
+        flavorNote: "Tiramisu & Oreo",
+        thumbnail:"foto/oreo.jpg",
+      },
+      {
+        id: 6,
+        title: "Mochi Kacang Wijen Klasik (Isi 4)",
+        category: "Paket Box",
+        price: 18000,
+        stock: 9,
+        flavorNote: "Kacang Sangrai Gurih",
+        thumbnail: "foto/kacang.jpg",
+      },
+      {
+        id: 7,
+        title: "Donut Glaze Gula Salju Klasik",
+        category: "Donut Klasik",
+        price: 8000,
+        stock: 24,
+        flavorNote: "Empuk & Lembut",
+        thumbnail: "foto/gula.jpg",
+      },
+      {
+        id: 8,
+        title: "Donut Cokelat Meses Jadul",
+        category: "Donut Klasik",
+        price: 9000,
+        stock: 20,
+        flavorNote: "Meses Cokelat Melimpah",
+        thumbnail: "foto/meses.jpg",
+      },
+      {
+        id: 9,
+        title: "Donut Matcha Almond Crunch",
+        category: "Donut Spesial",
+        price: 13000,
+        stock: 14,
+        flavorNote: "Glaze Matcha & Almond",
+        thumbnail: "foto/malmond.jpg",
+      },
+      {
+        id: 10,
+        title: "Donut Red Velvet Cream Cheese",
+        category: "Donut Spesial",
+        price: 14000,
+        stock: 11,
+        flavorNote: "Krim Keju Lembut",
+        thumbnail: "foto/red.jpg",
+      },
+      {
+        id: 11,
+        title: "Donut Bomboloni Custard Vanilla",
+        category: "Donut Spesial",
+        price: 15000,
+        stock: 10,
+        flavorNote: "Isian Krim Vanila",
+        thumbnail: "foto/bombolini.jpg",
+      },
+      {
+        id: 12,
+        title: "Donut Box Mix Isi 6 Varian",
+        category: "Paket Box",
+        price: 55000,
+        stock: 6,
+        flavorNote: "Campur 6 Rasa Favorit",
+        thumbnail:"foto/mix.jpg",
+      },
+    ];
+
+    const PILIHAN_HARGA = [
+      { id: "all", label: "Semua Harga" },
+      { id: "under12", label: "Di bawah Rp12.000" },
+      { id: "12to15", label: "Rp12.000 - Rp15.000" },
+      { id: "above15", label: "Di atas Rp15.000" },
+    ];
+
+    function formatRupiah(angka) {
+      return `Rp${Number(angka || 0).toLocaleString("id-ID")}`;
+    }
+
+    function buatLinkWhatsApp(product) {
+      const pesan = `Halo, saya mau pesan ${product.title}. Apakah masih tersedia?`;
+      return `https://wa.me/${6282137434799}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    // Komponen kartu untuk menampilkan 1 varian mochi / donut
+    function ProductCard({ product }) {
+      const [imageError, setImageError] = useState(false);
+      const isAvailable = product.stock > 0;
+
+      return (
+        <article className={`card ${!isAvailable ? "out-of-stock" : ""}`}>
+          <div className="card-image-wrap">
+            {!imageError && product.thumbnail ? (
+              <img
+                className="card-image"
+                src={product.thumbnail}
+                alt={product.title}
+                loading="lazy"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="image-fallback">
+                <span>🍡🍩</span>
+                <span>Foto belum tersedia</span>
+              </div>
+            )}
+
+            <span className={`stock-badge ${isAvailable ? "ready" : "empty"}`}>
+              <span className="stock-dot" aria-hidden="true"></span>
+              {isAvailable ? "Tersedia" : "Habis"}
+            </span>
+          </div>
+
+          <div className="card-body">
+            <div className="card-meta">
+              <span className="card-category">{product.category}</span>
+              {product.flavorNote && (
+                <span className="card-flavor">{product.flavorNote}</span>
+              )}
+            </div>
+
+            <h2 className="card-title">{product.title}</h2>
+
+            <div className="card-footer">
+              <p className="card-price">{formatRupiah(product.price)}</p>
+
+              {!isAvailable && (
+                <p className="stock-note">Maaf, varian ini sedang habis.</p>
+              )}
+
+              {isAvailable ? (
+                <a
+                  className="wa-btn available"
+                  href={buatLinkWhatsApp(product)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg className="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                  </svg>
+                  Pesan lewat WhatsApp
+                </a>
+              ) : (
+                <button type="button" className="wa-btn disabled" disabled>
+                  Stok Habis
+                </button>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    function App() {
+      const [searchQuery, setSearchQuery] = useState("");
+      const [selectedCategory, setSelectedCategory] = useState("all");
+      const [selectedPriceRange, setSelectedPriceRange] = useState("all");
+
+      const categories = [
+        "all",
+        ...new Set(MENU_PRODUK.map((product) => product.category).filter(Boolean)),
+      ];
+
+      function matchesPriceFilter(price) {
+        if (selectedPriceRange === "under12") return price < 12000;
+        if (selectedPriceRange === "12to15") return price >= 12000 && price <= 15000;
+        if (selectedPriceRange === "above15") return price > 15000;
+        return true;
+      }
+
+      const filteredProducts = MENU_PRODUK.filter((product) => {
+        const matchesTitle = (product.title || "")
+          .toLowerCase()
+          .includes(searchQuery.trim().toLowerCase());
+        const matchesCategory =
+          selectedCategory === "all" || product.category === selectedCategory;
+        const matchesPrice = matchesPriceFilter(product.price);
+
+        return matchesTitle && matchesCategory && matchesPrice;
+      });
+
+      const isFiltered =
+        searchQuery.trim() !== "" ||
+        selectedCategory !== "all" ||
+        selectedPriceRange !== "all";
+
+      function resetAllFilters() {
+        setSearchQuery("");
+        setSelectedCategory("all");
+        setSelectedPriceRange("all");
+      }
+
+      return (
+        <main className="container">
+          <header className="hero">
+            <span className="hero-badge">🍡 Fresh Homemade • Mochi &amp; Donut</span>
+            <h1>Katalog Aneka Mochi &amp; Donut</h1>
+            <p>
+              Pilih varian rasa mochi lembut dan donut favoritmu berdasarkan nama, kategori, atau harga, lalu langsung pesan lewat WhatsApp.
+            </p>
+          </header>
+
+          <section className="controls-panel" aria-label="Pencarian dan filter menu">
+            <div className="search-wrap">
+              <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+              </svg>
+              <input
+                type="text"
+                className="search-input"
+                placeholder="Cari rasa atau menu... (misal: matcha, strawberry, donut)"
+                aria-label="Cari nama varian"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="clear-search-btn"
+                  aria-label="Hapus pencarian"
+                  onClick={() => setSearchQuery("")}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            <div className="filter-block">
+              <div className="filter-group">
+                <span className="filter-label">Kategori</span>
+                <div className="chip-group" role="group" aria-label="Filter kategori">
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      type="button"
+                      className={`chip-btn ${selectedCategory === category ? "active" : ""}`}
+                      onClick={() => setSelectedCategory(category)}
+                    >
+                      {category === "all" ? "Semua Menu" : category}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="filter-group">
+                <span className="filter-label">Harga</span>
+                <div className="chip-group" role="group" aria-label="Filter harga">
+                  {PILIHAN_HARGA.map((range) => (
+                    <button
+                      key={range.id}
+                      type="button"
+                      className={`chip-btn price-chip ${
+                        selectedPriceRange === range.id ? "active" : ""
+                      }`}
+                      onClick={() => setSelectedPriceRange(range.id)}
+                    >
+                      {range.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="results-bar">
+            <span>Menampilkan {filteredProducts.length} varian</span>
+            {isFiltered && (
+              <button
+                type="button"
+                className="results-reset-link"
+                onClick={resetAllFilters}
+              >
+                Reset filter
+              </button>
+            )}
+          </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="state-box" role="status">
+              <div className="state-emoji" aria-hidden="true">🍡</div>
+              <p>
+                Varian yang Anda cari belum ketemu. Coba ketik rasa lain seperti
+                &quot;matcha&quot;, &quot;strawberry&quot;, &quot;cokelat&quot;, atau &quot;donut&quot;, atau tampilkan semua menu.
+              </p>
+              <button type="button" className="reset-btn" onClick={resetAllFilters}>
+                Lihat Semua Menu
+              </button>
+            </div>
+          ) : (
+            <section className="product-grid" aria-label="Daftar menu mochi dan donut">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </section>
+          )}
+        </main>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
